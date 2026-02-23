@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toate cărțile - Librisim</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        .all-books-section {
+            padding: 80px 20px;
+            margin-top: 60px;
+        }
+
+        .all-books-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--main-color);
+            font-family: var(--heading-family);
+        }
+
+        .back-to-home-link {
+            display: inline-block;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: var(--main-color);
+            font-size: 1rem;
+        }
+
+        .back-to-home-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <nav class="navbar">
+            <div class="navbar-left">
+                <div class="logo">
+                    <img src="images/logo.png" alt="logo">
+                </div>
+            </div>
+            <div class="navbar-right">
+                <a href="cos.html" class="shopping-cart-link">
+                    <div class="shopping-cart">
+                        <i class="ri-shopping-bag-line"></i>
+                    </div>
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                    <button type="submit"><i class="ri-search-line"></i></button>
+                </div>
+                <div class="menu-icon" id="menu-icon">
+                    <i class="ri-menu-line"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="all-books-section">
+            <div class="container">
+                <a href="index.html" class="back-to-home-link">Înapoi la pagina principală</a>
+                <h2>Toate Cărțile Disponibile</h2>
+                <div class="books-container">
+                    <div class="book-card" data-name="Hotul de carti" data-price="64">
+                        <img src="images/book1.jpg">
+                        <h3>Hotul de carti</h3>
+                        <span class="price">64 lei</span>
+                        <button onclick="addToCart(this)">Adaugă în coș</button>
+                    </div>
+                    <div class="book-card" data-name="Wild Side" data-price="64">
+                        <img src="images/book2.jpg">
+                        <h3>Wild Side</h3>
+                        <span class="price">64 lei</span>
+                        <button onclick="addToCart(this)">Adaugă în coș</button>
+                    </div>
+                    <div class="book-card" data-name="Notes to John" data-price="90">
+                        <img src="images/book3.jpg">
+                        <h3>Notes to John</h3>
+                        <span class="price">90 lei</span>
+                        <button onclick="addToCart(this)">Adaugă în coș</button>
+                    </div>
+                    <div class="book-card" data-name="Before The Coffee Gets Cold" data-price="70">
+                        <img src="images/book4.jpg">
+                        <h3>Before The Coffee Gets Cold</h3>
+                        <span class="price">70 lei</span>
+                        <button onclick="addToCart(this)">Adaugă în coș</button>
+                    </div>
+                    <div class="book-card" data-name="Elias si Spioana Carturarilor" data-price="50">
+                        <img src="images/book5.jpg">
+                        <h3>Elias si Spioana Carturarilor</h3>
+                        <span class="price">50 lei</span>
+                        <button onclick="addToCart(this)">Adaugă în coș</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact-section">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h2>Librisim</h2>
+                <p>Bun venit la Librisim, locul unde pasiunea pentru lectură prinde viață! Suntem mai mult decât o simplă librărie online; suntem o comunitate dedicată iubitorilor de carte, un colț digital unde fiecare pagină deschisă este o nouă aventură.</p>
+                <p class="copyright">Copyright © 2025 Librisim. All rights reserved.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact us</h3>
+                <p>555 arabica Spring Rd</p>
+                <p>Email: <a href="#" class="link">book@company.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h3>Subscribe to Newsletter</h3>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Your e-mail address" required>
+                    <button type="submit" class="btn subscribe-btn">Subscribe</button>
+                </form>
+                <p>Sign up with your email addreass to receive news and updates</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

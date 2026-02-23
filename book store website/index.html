@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+
+    <!--  -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title -->
+    <title>Librisim </title>
+
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+</head>
+<body>
+    <header class="hero-header">
+
+      <!-- Navigation bar section -->
+        <nav class="navbar">
+            <div class="navbar-left">
+                <div class="logo">
+                    <img src="images/logo.png" alt="logo">
+                </div>
+
+            
+            </div>
+
+            <div class="navbar-right">
+                         <a href="cos.html" class="shopping-cart-link">
+                    <div class="shopping-cart">
+                         <i class="ri-shopping-bag-line"></i>
+                    </div>
+                    </a>
+
+                <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                    <button type="submit"><i class="ri-search-line"></i></button>
+                </div>
+
+                <div class="menu-icon" id="menu-icon">
+                    <i class="ri-menu-line"></i>
+                </div>
+            </div>
+        </nav>
+
+
+        <!-- Hero section -->
+    <section class="hero-section" id="hero-section">
+        <div class="container">
+            <!-- Left Side: Content -->
+           <div class="hero-content">
+	<div class="hero-title-and-menu">
+	<h1>Librisim</h1>
+    <br></br>
+	<h2>
+	<nav class="menu">
+	<a href="index.html">Acasa</a>
+  	<a href="book.html">Carti</a>
+    <a href="#flash-sale-section">Reduceri</a>
+    <a href="#story-section">Despre noi</a>
+    <a href="contact.html">Contact</a>
+	</nav>
+	</h2>
+    <br></br>
+	</div>
+</div>
+<section>
+                <div class="books-container">
+            <div class="book-card" data-name="A little life" data-price="64">
+                <img src="images/img1.jpg">
+                <h3>A little life</h3>
+                <span class="price">64 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="Nexus" data-price="100">
+                <img src="images/img2.jpg">
+                <h3>Nexus</h3>
+                <span class="price">100 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="White Nights" data-price="20">
+                <img src="images/img3.jpg">
+                <h3>White Nights</h3>
+                <span class="price">20 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="Pride and Prejudice" data-price="120">
+                <img src="images/img4.jpg">
+                <h3>Pride and Prejudice</h3>
+                <span class="price">120 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="War and Peace" data-price="50">
+                <img src="images/img5.jpg">
+                <h3>War and Peace</h3>
+                <span class="price">50 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+        </div>
+            
+
+        </div>
+    </section>
+
+    </header>
+
+        <!-- Our Story section -->
+    <section class="our-story" id="story-section">
+        <div class="container">
+            <div class="story-image">
+                <img src="images/store.png">
+            </div>
+            <div class="story-content">
+                <h4>Despre noi!</h4>
+                <p>Bun venit la Librisim, locul unde pasiunea pentru lectură prinde viață! Suntem mai mult decât o simplă librărie online; suntem o comunitate dedicată iubitorilor de carte, un colț digital unde fiecare pagină deschisă este o nouă aventură.</p>
+                <a href="#" class="btn2">Learn More<i class="ri-arrow-right-line"></i></a>
+            </div>
+        </div>
+    </section>
+
+     
+        <!-- book release section -->
+
+    <section class="book-release-section">
+        <div class="section-header">
+            <h4>Noile lansari!</h4>
+            <p>Fii printre primii care descoperă cele mai proaspete și captivante titluri! Secțiunea Noile Lansări de la Librisim îți aduce cele mai așteptate cărți, direct de la tipar. Explorează cele mai recente ficțiuni, non-ficțiuni surprinzătoare, volume de poezie, cărți pentru copii și multe altele. Găsește-ți următoarea lectură preferată chiar aici!</p>
+        </div>    
+        <div class="books-container">
+            <div class="book-card" data-name="Book of Tea" data-price="64">
+                <img src="images/book1.png">
+                <h3>Book of Tea</h3>
+                <span class="price">64 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="Herbwitch Pricess" data-price="100">
+                <img src="images/book2.png">
+                <h3>The Herbwitch Pricess</h3>
+                <span class="price">100 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="All Around The Moon" data-price="120">
+                <img src="images/book3.png">
+                <h3>All Around The Moon</h3>
+                <span class="price">120 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="Jane Austen" data-price="120">
+                <img src="images/book4.png">
+                <h3>Jane Austen</h3>
+                <span class="price">120 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="Time Travel" data-price="50">
+                <img src="images/book5.png">
+                <h3>Time Travel</h3>
+                <span class="price">50 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+        </div>
+    </section>
+
+<section class="book-recomandation-section">
+        <div class="book-info">
+            <br></br>
+            <h2>Recomandarile saptamanii!</h2>
+            <p>Echipa Librisim a pregătit o selecție specială de titluri pe care nu ar trebui să le ratezi în această săptămână. Descoperă cărți care ne-au captivat, cele mai apreciate apariții sau volume potrivite pentru sezon. Aruncă o privire peste recomandările noastre și găsește inspirația pentru următoarea ta lectură fascinantă!</p>
+
+            <div class="books-container">
+            <div class="book-card" data-name="Hotul de carti" data-price="64">
+                <img src="images/book1.jpg">
+                <h3>Hotul de carti</h3>
+                <span class="price">64 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="Wild Side" data-price="64">
+                <img src="images/book2.jpg">
+                <h3>Wild Side</h3>
+                <span class="price">64 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="Hotul de carti" data-price="90">
+                <img src="images/book3.jpg">
+                <h3>Notes to John</h3>
+                <span class="price">90 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="Hotul de carti" data-price="70">
+                <img src="images/book4.jpg">
+                <h3>Before The Coffee Gets Cold</h3>
+                <span class="price">70 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+            <div class="book-card" data-name="Hotul de carti" data-price="50">
+                <img src="images/book5.jpg">
+                <h3>Elias si Spioana Carturarilor</h3>
+                <span class="price">50 lei</span>
+                <button onclick="addToCart(this)">Adaugă în coș</button>
+            </div>
+        </div>
+            
+        </div>
+    </section>
+  
+        <!-- flash-sale -->
+
+     <section class="flash-sale" id="flash-sale-section">
+        <div class="flash-sale-left">
+            <h4>Flash Sale</h4>
+            <br></br>
+            <p>Pregătește-te pentru surprize de ultim moment! La Librisim, emoția lecturii se îmbină cu prețuri imbatabile în campania noastră Flash Sale. Ai ocazia să prinzi titluri râvnite la super reduceri, dar fii rapid! Ofertele sunt valabile doar pentru o perioadă scurtă de timp și în limita stocului disponibil. Nu rata ocazia!</p>
+            <br></br>
+            <div class="countdown">
+                <div class="time-box">
+                    <span class="number">05</span>
+                    <span class="label">Days</span>
+                </div>
+                <div class="time-box">
+                    <span class="number">05</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="time-box">
+                    <span class="number">25</span>
+                    <span class="label">Mins</span>
+                </div>
+                <div class="time-box">
+                    <span class="number">59</span>
+                    <span class="label">Secs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flash-sale-right">
+            <article class="book">
+                <img src="images/find1.png">
+                <div class="book-info" data-name="Once Upon a Time" data-price="30.99">
+                    <span class="discount">60% off</span>
+                    <h3>Once Upon a Time</h3>
+                    <p>O lucrare non-ficțională care explorează originile și evoluția poveștilor de tip basm. Autoarea, expertă în mitologie și literatură, analizează cum s-au transformat poveștile de-a lungul timpului și ce rol au avut în societate.</p>
+                    <span class="price">30.99 lei<del>100.00 lei</del></span>
+                    <button onclick="addToCart(this)">Adaugă în coș</button>
+                </div>
+            </article>
+
+            <article class="book">
+                <img src="images/find2.png">
+                <div class="book-info" data-name="The Herbwitch's Appentice" data-price="59.99">
+                    <span class="discount">60% off</span>
+                    <h3>The Herbwitch's Appentice</h3>
+                    <p>În regatul Olderea, practicarea magiei este considerată o crimă capitală. Amarante Flora, o debutantă de 16 ani, descoperă că este pe jumătate vrăjitoare și își dorește cu disperare să scape de magia sa. După ce își pierde controlul asupra puterilor și îl electrocutează accidental pe Prințul Ash în timpul unui eveniment monden, reputația ei de tânără rebelă este și mai mult afectată</p>
+                    <span class="price">59.99 lei<del>149.99 lei</del></span>
+                    <button onclick="addToCart(this)">Adaugă în coș</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+        <!-- Favorite Authors Section -->
+    <section class="favorite-authors">
+        <h2>Autorii favoriti ai saptamanii</h2>
+        <br></br>
+        <p>Descoperă vocile care ne inspiră! În fiecare săptămână, punem în lumina reflectoarelor autorii care ne-au cucerit inimile și mințile. Explorați universul lor literar, redescoperiți opere îndrăgite sau faceți cunoștință cu scriitori noi care merită toată atenția. Găsiți următorul autor preferat aici, la Librisim!</p>
+        <br></br>
+        <div class="author-list">
+            <div class="author-item">
+            <img src="images/author1.webp" alt="Ernest Hemingway">
+            <h4>William Shakespeare</h4>
+            <span>32 Carti disponibile</span>
+        </div>
+        
+        <div class="author-item">
+            <img src="images/author2.jpg" alt="Nora Roberts">
+            <h4>Leo Tolstoy</h4>
+            <span>16 Carti disponibile</span>
+        </div>
+        
+        <div class="author-item">
+            <img src="images/author3.jpg" alt="Leo Tolstoy">
+            <h4>Stephen King</h4>
+            <span>32 Carti disponibile</span>
+        </div>
+        
+        <div class="author-item">
+            <img src="images/author4.jpg" alt="B. Jeyamohan">
+            <h4>Virginia Woolf</h4>
+            <span>22 Carti disponibile</span>
+        </div>
+        
+        <div class="author-item">
+            <img src="images/author5.webp" alt="Terry Pratchett">
+            <h4>JRR Tolkien</h4>
+            <span>14 Carti disponibile</span>
+        </div>
+        
+        <div class="author-item">
+            <img src="images/author6.jpg" alt="Astrid Lindgren">
+            <h4>C. S. Lewis</h4>
+            <span>32 Carti disponibile</span>
+        </div>
+        
+        <div class="author-item">
+            <img src="images/author7.jpeg" alt="Indira Parthasarathy">
+            <h4>J. K. Rowling</h4>
+            <span>56 Carti disponibile</span>
+        </div>
+        </div>
+      
+    </section>
+
+
+        <!-- Footer Section -->
+     
+    <footer class="footer" id="contact-section">
+         <div class="footer-content">
+             <div class="footer-col">
+                 <h2>Librisim</h2>
+                 <p></p>
+                 <p class="copyright">Copyright © 2025 Librisim. All rights reserved.</p>
+             </div>
+             <div class="footer-col">
+                 <h3>Contacteaza-ne!</h3>
+                
+                 <p>Email: <a href="#" class="link">book@company.com</p>
+             </div>
+             <div class="footer-col">
+                 <h3>Abonează-te la newsletter</h3>
+                 <form class="subscribe-form">
+                     <input type="email" placeholder="Adresa ta de email" required>
+                    
+                 </form>
+                 <p>Primește promoții, noutăți și oferte personalizate direct în Inbox</p>
+             </div>
+         </div>
+    </footer>
+
+
+
+
+
+
+<script>
+    let cart = []; // Array pentru a stoca produsele din cos
+
+     // Incarca cosul din localStorage la incarcarea paginii
+     // Acest lucru este util daca utilizatorul se intoarce pe pagina principala
+     document.addEventListener('DOMContentLoaded', () => {
+        const savedCart = localStorage.getItem('shoppingCart');
+         if (savedCart) {
+             try {
+                cart = JSON.parse(savedCart);
+            // Pe pagina index.html, nu afisam cosul aici, doar incarcam datele
+                console.log("Cos incarcat din localStorage pe index.html:", cart);
+             } catch (e) {
+                console.error("Eroare la parsarea cosului din localStorage pe index.html:", e);
+                cart = []; // Initializeaza cosul ca gol in caz de eroare
+            }
+        }
+     });
+
+
+     // Functie pentru a adauga un produs in cos (apelata la click pe butoane)
+     function addToCart(button) {
+         // Găsește elementul părinte care conține data-name și data-price
+         // Mergem recursiv in sus pana gasim un element cu data-name (sau un alt selector specific)
+         let productElement = button.parentElement;
+         while (productElement && !productElement.getAttribute('data-name')) {
+            productElement = productElement.parentElement;
+         }
+
+         if (!productElement) {
+            console.error("Nu s-a putut găsi elementul părinte cu data-name pentru butonul 'Adaugă în coș'. Verificați dacă atributele data-name și data-price sunt pe elementul corect (ex: .book-card, .book-info).", button.parentElement); // Adaugat button.parentElement la log
+            // Poti adauga aici o alerta sau un mesaj pentru utilizator
+            return; // Opreste executia daca nu gasim elementul parinte corect
+         }
+
+
+         let name = productElement.getAttribute('data-name');
+         let price = parseFloat(productElement.getAttribute('data-price'));
+
+        if (name && !isNaN(price)) { // Verifica daca informatiile sunt valide
+            cart.push({ name, price });
+            saveCart(); // Salveaza cosul dupa adaugare in localStorage
+            console.log("Produs adaugat in cos:", name, price);
+            // Optional: Afiseaza un mesaj de confirmare pe pagina index.html
+            // alert(`${name} a fost adaugat in cos!`); // Poti activa asta daca vrei un pop-up
+     } else {
+         console.error("Nu se poate adauga in cos: lipsesc atributele data-name sau data-price valide pe elementul parinte ('", productElement.tagName, "', class: '", productElement.className, "'). Nume:", name, "Pret:", price);
+         }
+     }
+
+     // Functie pentru a salva cosul in localStorage
+     function saveCart() {
+         localStorage.setItem('shoppingCart', JSON.stringify(cart));
+        console.log("Cos salvat in localStorage:", cart);
+     }
+
+         
+
+</script>
+</body>
+</html>

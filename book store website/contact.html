@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!--  -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title -->
+    <title>Librisim</title>
+
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+</head>
+<body>
+
+
+      <!-- Navigation bar section -->
+        <nav class="navbar">
+            <div class="navbar-left">
+                <div class="logo">
+                    <img src="images/logo.png" alt="logo">
+                </div>
+
+                <ul class="nav-links" id="nav-links" style="display: flex; gap: 30px; list-style: none;">
+                    <h2><a href="index.html">Acasa</a></h2>
+                    <h2><a href="book.html">Carti</a></h2>
+                    <h2><a href="#story-section">Reduceri</a></h2>
+                    <h2><a href="bestsellers.html">Despre noi</a></h2>
+                    <h2><a href="contact.html">Contact</a></h2>
+                </ul>
+            </div>
+            
+            <div class="navbar-right">
+                <div class="shopping-cart">
+                    <i class="ri-shopping-bag-line"></i>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                    <button type="submit"><i class="ri-search-line"></i></button>
+                </div>
+
+                <div class="menu-icon" id="menu-icon">
+                    <i class="ri-menu-line"></i>
+                </div>
+            </div>
+        </nav>
+       
+        <div class="contact-title">
+        <br></br>
+        <h1>Contact Us</h1>
+        <br></br>
+        </div>
+
+
+
+        <!-- Form Section -->
+        <div class="contact-section">
+            <div class="contact-form" style="display: flex; flex-direction: column; align-items: center;">
+                
+                <form id="contactForm" onsubmit="return validateForm()">
+                    <input type="text" id="name" placeholder="Surname" required>
+                    <input type="text" id="name" placeholder="Name" required>
+                    <span class="error-message" id="nameError">Please enter your name.</span>
+                    <br></br>
+                    <input type="email" id="email" placeholder="Email" required>
+                    <span class="error-message" id="emailError">    Please enter a valid email.</span>
+                    <br></br>
+                    <input type="text" id="phone" placeholder="Phone Number" required pattern="\d{10,15}">
+                    <span class="error-message" id="phoneError">Please enter a valid phone number.</span>
+
+                    <br></br>
+                    <textarea id="message" rows="4" placeholder="Message" required></textarea>
+                    <span class="error-message" id="messageError">Please enter a message.</span>
+
+                    <input type="submit" value="Send">
+                </form>
+                <br></br>
+            </div>
+
+            <div class="contact-image" style="text-align: center;">
+                
+                <img src="images/content.jpg">
+            </div>
+        </div>
+
+
+        <!-- Footer Section -->
+     
+    <footer class="footer" id="contact-section">
+         <div class="footer-content">
+             <div class="footer-col">
+                 <h2>Librisim</h2>
+                 
+                 <p class="copyright">Copyright © 2025 Librisim. All rights reserved.</p>
+             </div>
+             <div class="footer-col">
+                 <h3>Contact  us</h3>
+                 
+                 <p>Email: <a href="#" class="link">book@company.com</p>
+             </div>
+             <div class="footer-col">
+                 <h3>Subscribe to Newsletter</h3>
+                 <form class="subscribe-form">
+                     <input type="email" placeholder="Your e-mail address" required>
+                   
+                 </form>
+                 <p>Sign up with your email addreass to receive news and updates</p>
+             </div>
+         </div>
+    </footer>
+
+
+</body>
+</html>

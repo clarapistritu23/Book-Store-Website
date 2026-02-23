@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosul meu de cumparaturi - Librisim</title>
+    <link rel="stylesheet" href="style.css">
+        <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Stiluri specifice paginii cosului (poti adauga aici) */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--black-color);
+            padding-top: 80px; /* Adauga padding pentru a nu ascunde continutul sub navbar fix, daca ai unul */
+        }
+
+        .container-cos {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: var(--white-color);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .container-cos h2 {
+            text-align: center;
+            margin-bottom: 20px;
+             color: var(--main-color);
+             font-family: var(--heading-family);
+        }
+
+        #cart-items {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        #cart-items li {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+         #cart-items li button {
+             background-color: #ff4d4d; /* Rosu pentru stergere */
+             color: white;
+             border: none;
+             border-radius: 4px;
+             padding: 5px 10px;
+             cursor: pointer;
+             font-size: 0.9rem;
+         }
+
+         #cart-items li button:hover {
+             background-color: #ff1a1a;
+         }
+
+
+        .total-section {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 20px;
+             color: var(--black-color);
+        }
+
+        /* Stiluri pentru butonul de finalizare comanda */
+         .checkout-button {
+             display: block; /* Face butonul sa ocupe toata latimea si sa stea pe o linie noua */
+             width: 100%;
+             padding: 10px;
+             text-align: center;
+             background-color: var(--main-color);
+             color: var(--white-color);
+             border: none;
+             border-radius: 4px;
+             cursor: pointer;
+             font-size: 1.1rem;
+             margin-top: 20px;
+             transition: background-color 0.3s ease;
+         }
+
+         .checkout-button:hover {
+              background-color: #555a4c;
+         }
+
+         /* Stiluri pentru link-ul "Inapoi la pagina principala" */
+         .back-to-home-link {
+             display: inline-block; /* Sau block, depinde cum vrei sa apara */
+             margin-top: 20px;
+             text-decoration: none; /* Fara subliniere */
+             color: var(--main-color); /* Culoarea link-ului */
+             font-size: 1rem;
+         }
+
+         .back-to-home-link:hover {
+             text-decoration: underline; /* Subliniaza la hover */
+         }
+
+
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <nav class="navbar">
+             <div class="navbar-left">
+                <div class="logo">
+                    <img src="images/logo.png" alt="logo">
+                </div>
+            </div>
+             <div class="navbar-right">
+                 <a href="#" class="shopping-cart-link"> <div class="shopping-cart">
+                        <i class="ri-shopping-bag-line"></i>
+                    </div>
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                    <button type="submit"><i class="ri-search-line"></i></button>
+                </div>
+                <div class="menu-icon" id="menu-icon">
+                    <i class="ri-menu-line"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <div class="container-cos">
+        <a href="index.html" class="back-to-home-link">Înapoi la pagina principală</a>
+
+        <h2>Cosul meu de cumparaturi</h2>
+
+        <ul id="cart-items">
+            </ul>
+
+        <div class="total-section">
+            Total: <span id="total-price">0.00</span> RON
+        </div>
+
+        <button class="checkout-button">Finalizeaza comanda</button>
+    </div>
+
+    <script>
+        let cart = []; // Array pentru a stoca produsele din cos
+
+        // Functie pentru a afisa produsele din cos in HTML
+        function displayCart() {
+            const cartList = document.getElementById('cart-items');
+            const totalPriceSpan = document.getElementById('total-price');
+            let total = 0;
+
+            if (!cartList || !totalPriceSpan) {
+                 console.error("Elementele HTML pentru cos ('cart-items' sau 'total-price') nu au fost gasite pe pagina.");
+                 return;
+            }
+
+            cartList.innerHTML = ''; // Goleste lista curenta
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<li>Cosul este gol.</li>';
+            } else {
+                cart.forEach((item, index) => {
+                    const li = document.createElement('li');
+                    // Adaugam si un buton de stergere care va necesita JavaScript
+                    li.innerHTML = `
+                        ${item.name} - ${item.price.toFixed(2)} RON
+                        <button onclick="removeFromCart(${index})">Șterge</button>
+                    `;
+                    cartList.appendChild(li);
+                    total += item.price;
+                });
+            }
+
+            totalPriceSpan.textContent = total.toFixed(2); // Afiseaza totalul formatat
+        }
+
+        // Functie pentru a incarca cosul din localStorage
+        function loadCart() {
+            const savedCart = localStorage.getItem('shoppingCart');
+            if (savedCart) {
+                try {
+                    cart = JSON.parse(savedCart);
+                } catch (e) {
+                    console.error("Eroare la parsarea cosului din localStorage:", e);
+                    cart = []; // Initializeaza cosul ca gol in caz de eroare
+                }
+            } else {
+                cart = []; // Initializeaza cosul ca gol daca nu exista nimic salvat
+            }
+        }
+
+        // Functie pentru a salva cosul in localStorage
+        function saveCart() {
+             localStorage.setItem('shoppingCart', JSON.stringify(cart));
+        }
+
+        // Functie pentru a sterge un produs din cos
+        function removeFromCart(index) {
+            if (index > -1 && index < cart.length) {
+                cart.splice(index, 1); // Sterge elementul de la indexul specificat
+                saveCart(); // Salveaza cosul dupa stergere
+                displayCart(); // Actualizeaza afisarea cosului
+            }
+        }
+
+        // Functie pentru a finaliza comanda (sterge cosul si redirectioneaza)
+        function finalizeOrder() {
+            localStorage.removeItem('shoppingCart'); // Sterge cheia 'shoppingCart' din localStorage
+            cart = []; // Golește array-ul curent (optional, dar bună practică)
+            console.log("Cos golit. Redirectionare catre pagina principala.");
+            window.location.href = 'index.html'; // Redirectioneaza catre index.html
+        }
+
+
+        // La incarcarea paginii, incarca cosul si apoi afiseaza-l
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCart();
+            displayCart();
+
+            // Adauga listener de eveniment pe butonul de finalizare comanda
+            const checkoutButton = document.querySelector('.checkout-button');
+            if (checkoutButton) {
+                checkoutButton.addEventListener('click', finalizeOrder);
+            } else {
+                console.error("Butonul cu clasa '.checkout-button' nu a fost gasit pe pagina.");
+            }
+        });
+
+    </script>
+
+</body>
+</html>
